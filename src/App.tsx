@@ -10,19 +10,10 @@ import {
   Minus,
   Check,
   Sparkles,
-  Cookie,
 } from 'lucide-react';
+import brandLogo from '../pics/image.png';
 
-/**
- * ============================================================================
- * CENTRALIZED BRAND & PRODUCT CONFIGURATION (products.js)
- * ============================================================================
- * Customize your brand name, colors, products, and cookie builder options here.
- * - Replace any `image` or `thumbnail` with a transparent PNG/WebP URL or path
- *   (e.g., "/images/classic-cookie.png").
- * - Leave `image: ""` to render the high-detail interactive 3D cookie visual.
- * ============================================================================
- */
+
 export const BRAND_CONFIG = {
   name: 'FUNCHY.',
   tagline: 'Baked warm, crafted bold',
@@ -33,9 +24,21 @@ export const BRAND_CONFIG = {
     { id: 'customize', label: 'Customize Cookies', active: false },
   ],
   socials: [
-    { name: 'Instagram', url: '#instagram', icon: 'instagram' },
-    { name: 'TikTok', url: '#tiktok', icon: 'tiktok' },
-    { name: 'Pinterest', url: '#pinterest', icon: 'pinterest' },
+    {
+      name: 'Instagram',
+      url: 'https://www.instagram.com/funchycookies?cnvx=YjlkZnYxeTY4Y3A=',
+      icon: 'instagram',
+    },
+    {
+      name: 'TikTok',
+      url: 'https://www.tiktok.com/@funchycookies?lang=en',
+      icon: 'tiktok',
+    },
+    {
+      name: 'Facebook',
+      url: 'https://www.facebook.com/profile.php?id=61597241880512',
+      icon: 'facebook',
+    },
   ],
 };
 
@@ -154,14 +157,6 @@ export const PRODUCTS = [
   },
 ];
 
-/**
- * ============================================================================
- * COOKIE CUSTOMIZER CONFIGURATION (Popeyes-style step-by-step builder)
- * ============================================================================
- * Paste your own transparent PNG/WebP image URLs into `image` for each dough,
- * chocolate, or topping item.
- * ============================================================================
- */
 export const CUSTOMIZER_CONFIG = {
   doughs: [
     {
@@ -253,14 +248,6 @@ export const CUSTOMIZER_CONFIG = {
   ],
 };
 
-/**
- * ============================================================================
- * 3D-STYLE COOKIE VISUAL RENDERER
- * ============================================================================
- * Renders a user-provided transparent PNG/WebP if `imageSrc` is supplied,
- * otherwise renders a studio-lit 3D sculpted artisanal cookie SVG.
- * ============================================================================
- */
 function CookieVisual({
   imageSrc,
   alt,
@@ -311,13 +298,11 @@ function CookieVisual({
         </filter>
       </defs>
 
-      {/* Organic Artisanal Cookie Silhouette */}
       <path
         d="M210,34 C252,32 292,48 324,75 C355,101 381,139 385,182 C389,224 378,269 352,304 C326,339 286,367 242,377 C198,387 151,382 113,358 C75,334 45,295 36,251 C27,207 36,158 61,120 C86,82 126,54 169,41 C183,37 196,35 210,34 Z"
         fill={`url(#cookieBase-${uid})`}
       />
 
-      {/* Baked Cracks & Golden Crust Texture */}
       <path
         d="M210,34 C252,32 292,48 324,75 C355,101 381,139 385,182 C389,224 378,269 352,304 C326,339 286,367 242,377 C198,387 151,382 113,358 C75,334 45,295 36,251 C27,207 36,158 61,120 C86,82 126,54 169,41 C183,37 196,35 210,34 Z"
         fill={`url(#cookieRim-${uid})`}
@@ -332,50 +317,42 @@ function CookieVisual({
         </g>
       )}
 
-      {/* Melted Chocolate Chunks */}
       <g filter={`url(#chunkShadow-${uid})`}>
-        {/* Top-left chunk */}
         <path
           d="M128,112 C142,102 166,108 171,124 C176,140 160,156 141,154 C122,152 114,122 128,112 Z"
           fill={chunkFill}
         />
         <ellipse cx="143" cy="121" rx="11" ry="5" fill={chunkHighlight} opacity="0.45" />
 
-        {/* Center-right large molten pool */}
         <path
           d="M236,145 C258,136 289,148 294,171 C299,194 277,214 252,211 C227,208 214,154 236,145 Z"
           fill={chunkFill}
         />
         <ellipse cx="258" cy="159" rx="15" ry="6" fill={chunkHighlight} opacity="0.45" />
 
-        {/* Center-left chunk */}
         <path
           d="M104,205 C121,196 146,204 149,222 C152,240 132,254 114,250 C96,246 87,214 104,205 Z"
           fill={chunkFill}
         />
         <ellipse cx="120" cy="215" rx="10" ry="4.5" fill={chunkHighlight} opacity="0.4" />
 
-        {/* Bottom center rich chunk */}
         <path
           d="M188,248 C210,240 236,252 239,274 C242,296 218,312 196,307 C174,302 166,256 188,248 Z"
           fill={chunkFill}
         />
         <ellipse cx="207" cy="261" rx="13" ry="5" fill={chunkHighlight} opacity="0.45" />
 
-        {/* Upper center chunk */}
         <path
           d="M202,76 C216,70 234,78 236,92 C238,106 221,116 207,113 C193,110 188,82 202,76 Z"
           fill={chunkFill}
         />
 
-        {/* Lower-right chunk */}
         <path
           d="M284,238 C299,232 318,240 320,255 C322,270 305,281 290,277 C275,273 269,244 284,238 Z"
           fill={chunkFill}
         />
       </g>
 
-      {/* Optional Drizzle / Sea Salt Topping */}
       {drizzleFill && (
         <g stroke={drizzleFill} strokeWidth="7" strokeLinecap="round" fill="none" opacity="0.88">
           <path d="M95,165 C155,145 255,185 325,155" />
@@ -387,11 +364,6 @@ function CookieVisual({
   );
 }
 
-/**
- * ============================================================================
- * SOCIAL ICON HELPER
- * ============================================================================
- */
 function SocialIcon({ type }) {
   switch (type) {
     case 'instagram':
@@ -408,20 +380,17 @@ function SocialIcon({ type }) {
           <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
         </svg>
       );
-    default:
+    case 'facebook':
       return (
         <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
-          <path d="M12 2C6.48 2 2 6.48 2 12c0 4.25 2.67 7.9 6.44 9.34-.09-.78-.17-1.99.04-2.85.18-.78 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.42 0 .86-.55 2.15-.83 3.35-.24 1 .5 1.82 1.49 1.82 1.78 0 3.16-1.88 3.16-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.63 2.39c-.23.87-.84 1.96-1.25 2.62.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2Z" />
+          <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z" />
         </svg>
       );
+    default:
+      return null;
   }
 }
 
-/**
- * ============================================================================
- * COOKIE CUSTOMIZER VIEW (Popeyes-Inspired Horizontal Step-by-Step Builder)
- * ============================================================================
- */
 function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
   const validDoughs = useMemo(
     () => CUSTOMIZER_CONFIG.doughs.filter((d) => d && d.id),
@@ -514,7 +483,6 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-28 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
     >
-      {/* Left: Live Floating 3D Cookie Stage */}
       <div className="lg:col-span-5 flex flex-col items-center justify-center text-center">
         <div className="w-full flex items-center justify-between mb-2">
           <button
@@ -563,9 +531,7 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
         </div>
       </div>
 
-      {/* Right: Popeyes-Style Horizontal Scrollable Steps & Multi-Select Add-ons */}
       <div className="lg:col-span-7 bg-black/30 backdrop-blur-xl border border-white/15 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
-        {/* STEP 1: COOKIE DOUGH (Horizontal Scrollable Cards) */}
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2">
@@ -626,7 +592,6 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
           </div>
         </div>
 
-        {/* STEP 2: CHOCOLATE TYPE (Horizontal Scrollable Cards) */}
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2">
@@ -688,7 +653,6 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
           </div>
         </div>
 
-        {/* STEP 3: MULTI-SELECT EXTRA TOPPINGS */}
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2">
@@ -737,7 +701,6 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
           </div>
         </div>
 
-        {/* BOTTOM BAR: QUANTITY + TOTAL + ADD TO BOX */}
         <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex items-center bg-black/35 border border-white/15 rounded-full px-2 py-1">
@@ -789,13 +752,8 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase }) {
   );
 }
 
-/**
- * ============================================================================
- * MAIN APPLICATION COMPONENT
- * ============================================================================
- */
 export default function App() {
-  const [activeView, setActiveView] = useState('featured'); // 'featured' | 'customize'
+  const [activeView, setActiveView] = useState('featured');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [selectedVariant, setSelectedVariant] = useState(
@@ -900,7 +858,6 @@ export default function App() {
     0
   );
 
-  // Algerian mobile phone regex: 05/06/07XXXXXXXX or +213/00213 5/6/7XXXXXXXX
   const algerianPhoneRegex = /^(?:0|\+213|00213)[567]\d{8}$/;
 
   const formattedOrderSummary = cart
@@ -925,7 +882,6 @@ export default function App() {
     setOrderSubmitted(true);
   };
 
-  // Diagonal-arc 3D transition variants matching the reference recording
   const heroStageVariants = {
     enter: (dir) => ({
       opacity: 0,
@@ -975,7 +931,6 @@ export default function App() {
           "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
       }}
     >
-      {/* Dynamic Radial Studio Spotlight */}
       <div
         className="pointer-events-none fixed inset-0 transition-all duration-700"
         style={{
@@ -983,25 +938,23 @@ export default function App() {
         }}
       />
 
-      {/* =====================================================================
-          TOP MINIMALIST ROUNDED NAVIGATION BAR
-         ===================================================================== */}
       <header className="fixed top-0 left-0 right-0 z-30 px-5 sm:px-10 py-5">
         <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
-          {/* Brand Logo */}
           <button
             onClick={() => setActiveView('featured')}
-            className="flex items-center gap-2.5 text-left group cursor-pointer"
+            aria-label={BRAND_CONFIG.name}
+            className="flex items-center group cursor-pointer"
           >
-            <span className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-105 transition">
-              <Cookie className="w-5 h-5 text-[#F3C677]" />
-            </span>
-            <span className="font-bold tracking-[0.14em] text-xs sm:text-sm uppercase">
-              {BRAND_CONFIG.name}
+            <span className="h-10 w-24 sm:h-11 sm:w-28 rounded-xl overflow-hidden border border-white/20 shadow-lg group-hover:scale-105 transition flex items-center justify-center">
+              <img
+                src={brandLogo}
+                alt={BRAND_CONFIG.name}
+                className="w-full h-full object-cover object-[50%_54%] select-none pointer-events-none"
+                draggable={false}
+              />
             </span>
           </button>
 
-          {/* Center Pill Navigation */}
           <nav className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/25 backdrop-blur-xl border border-white/15 shadow-lg">
             {BRAND_CONFIG.navLinks.map((link) => {
               const isActive =
@@ -1029,7 +982,6 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right Actions: Customize Shortcut (Mobile) + Bag Button */}
           <div className="flex items-center gap-2.5">
             <button
               onClick={() =>
@@ -1056,9 +1008,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* =====================================================================
-          VIEW SWITCHER: FEATURED SHOWCASE OR COOKIE CUSTOMIZER
-         ===================================================================== */}
       <AnimatePresence mode="wait">
         {activeView === 'customize' ? (
           <CookieCustomizerView
@@ -1074,9 +1023,7 @@ export default function App() {
             transition={{ duration: 0.35 }}
             className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-24 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
-            {/* LEFT COLUMN: PREV/NEXT ARROWS + HEADLINE + DESCRIPTION + CTA */}
             <div className="lg:col-span-4 flex flex-col items-start justify-center space-y-5 order-2 lg:order-1">
-              {/* Circular Prev / Next Controls */}
               <div className="flex items-center gap-3">
                 <button
                   onClick={handlePrev}
@@ -1118,7 +1065,6 @@ export default function App() {
                 </motion.div>
               </AnimatePresence>
 
-              {/* CTA Row: Add to Box + Customize Cookies */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   onClick={handleAddFeaturedToCart}
@@ -1144,7 +1090,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* CENTER COLUMN: FLOATING 3D HERO PRODUCT STAGE */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
               <div className="relative w-64 h-64 sm:w-80 sm:h-80 xl:w-[410px] xl:h-[410px] flex items-center justify-center">
                 <AnimatePresence custom={direction} mode="wait">
@@ -1177,13 +1122,11 @@ export default function App() {
                 </AnimatePresence>
               </div>
 
-              {/* Center Tagline */}
               <p className="text-xs sm:text-sm tracking-wide text-white/75 text-center mt-2">
                 {activeProduct.subtitle} — {BRAND_CONFIG.tagline}
               </p>
             </div>
 
-            {/* RIGHT COLUMN: PRICE + PREVIOUS PRICE + BOX OPTIONS + NEXT THUMBNAIL */}
             <div className="lg:col-span-3 flex flex-col items-start lg:items-end justify-between space-y-6 order-3">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -1194,7 +1137,6 @@ export default function App() {
                   transition={{ duration: 0.35 }}
                   className="lg:text-right space-y-5 w-full"
                 >
-                  {/* Price Stack */}
                   <div>
                     <div className="text-4xl sm:text-5xl font-bold tracking-tight">
                       {BRAND_CONFIG.currency}
@@ -1208,7 +1150,6 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Variant Selector */}
                   {activeProduct.variants && activeProduct.variants.length > 0 && (
                     <div className="space-y-2.5">
                       <p className="text-xs uppercase tracking-[0.18em] text-white/70">
@@ -1237,7 +1178,6 @@ export default function App() {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Floating Next-Product Preview Thumbnail (Bottom-Right) */}
               {nextProduct && (
                 <button
                   onClick={handleNext}
@@ -1268,18 +1208,15 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* =====================================================================
-          FOOTER: SOCIAL ICONS & PRODUCT DOT SWITCHER
-         ===================================================================== */}
       <footer className="relative z-20 px-5 sm:px-10 py-5">
         <div className="max-w-[1440px] mx-auto flex items-center justify-between">
-          {/* Social Links */}
           <div className="flex items-center gap-4 text-white/75">
             {BRAND_CONFIG.socials.map((soc) => (
               <a
                 key={soc.name}
                 href={soc.url}
-                onClick={(e) => e.preventDefault()}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={soc.name}
                 className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition"
               >
@@ -1288,7 +1225,6 @@ export default function App() {
             ))}
           </div>
 
-          {/* Interactive Product Dots */}
           {activeView === 'featured' && (
             <div className="flex items-center gap-2">
               {PRODUCTS.map((prod, idx) => (
@@ -1311,9 +1247,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* =====================================================================
-          ALL COOKIES CATALOG MODAL
-         ===================================================================== */}
       <AnimatePresence>
         {isCatalogOpen && (
           <motion.div
@@ -1385,9 +1318,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* =====================================================================
-          SLIDE-OVER COOKIE BOX / CART DRAWER
-         ===================================================================== */}
       <AnimatePresence>
         {isCartOpen && (
           <motion.div
@@ -1446,7 +1376,6 @@ export default function App() {
                     onSubmit={handleCheckoutSubmit}
                     className="mt-4 space-y-3.5 max-h-[75vh] overflow-y-auto pr-1"
                   >
-                    {/* FormSubmit hidden metadata */}
                     <input
                       type="hidden"
                       name="_subject"
