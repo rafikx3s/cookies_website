@@ -32,6 +32,8 @@ The Vercel deployment uses Node.js Functions for the API and a **private Vercel 
 3. Deploy with the Vite preset. The included configuration builds `dist` and routes `/admin` to the app. Open `/admin` over HTTPS and sign in with the generated password.
 4. Configure Production and Preview separately. Use separate private stores and secrets so preview deployments cannot alter production data. Changes to environment variables require a new deployment.
 
+To choose a new owner password, run `npm run vercel:password` in an interactive terminal. Enter and confirm it when prompted. Copy the generated value after `CRAVE_OWNER_PASSWORD_HASH=` into that Vercel environment variable and redeploy. Keep the existing session secret unless you intend to rotate it.
+
 The initial catalog comes from `data/catalog-seed.json`. To transfer an existing local catalog and orders, back up `.data` first. After the local server has completed any catalog migrations, set `BLOB_READ_WRITE_TOKEN` securely in your local environment for the intended private store and run `npm run vercel:import -- --confirm-production-import`. The importer refuses to overwrite existing records. If one record imports and a later one fails, inspect the destination before retrying. The local owner password is not imported.
 
 ### Security
@@ -45,3 +47,7 @@ The server-side checks validate access and order data. They do not verify a cust
 ### Verification
 
 Run `npm test` for API tests and `npm run build` for the storefront build. The tests use an in-memory store. A live Vercel deployment and connected private Blob store are needed to verify the actual storage integration.
+
+### Desktop order alerts
+
+Sign in to the admin page on the owner's PC, select **Enable alerts**, and allow browser notifications. Use **Test alert** to check the browser and operating system settings. Keep the signed-in admin page open. It checks for new orders about every 30 seconds while visible and every 60 seconds while in the background, subject to browser throttling. Alerts contain no customer details and open the Orders section when clicked. Alerts stop when the page is closed or the session expires.

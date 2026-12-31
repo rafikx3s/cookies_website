@@ -70,6 +70,9 @@ test('orders are priced on the server and status changes require an owner', asyn
   assert.equal((await request('/api/admin/orders', 'PUT', { id: order.body.id, status: 'Delivered' })).status, 401);
   const updated = await request('/api/admin/orders', 'PUT', { id: order.body.id, status: 'Delivered' }, cookie);
   assert.equal(updated.body.orders[0].status, 'Delivered');
+  assert.equal((await request('/api/admin/notifications')).status, 401);
+  const alerts = await request('/api/admin/notifications', 'GET', undefined, cookie);
+  assert.deepEqual(alerts.body.orders, [{ id: order.body.id, createdAt: updated.body.orders[0].createdAt }]);
 });
 
 test('login rate limits and missing configuration fail closed', async () => {

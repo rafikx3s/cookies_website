@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
+import { notificationOrders } from './order-notifications.mjs';
 import { ensureOwner, verifyPassword, ownerVersion, readCatalog, saveCatalog, readOrders, writeOrders } from './storage.mjs';
 
 const sessions = new Map();
@@ -128,6 +129,10 @@ export function createApi() {
     try {
       if (req.method === 'GET' && pathname === '/api/catalog') return send(res, 200, readCatalog());
       if (req.method === 'GET' && pathname === '/api/admin/session') return send(res, 200, { authenticated: authenticated(req) });
+      if (req.method === 'GET' && pathname === '/api/admin/notifications') {
+        if (!authenticated(req)) return send(res, 401, { error: 'Please sign in again.' });
+        return send(res, 200, { orders: notificationOrders(readOrders()) });
+      }
       if (req.method === 'GET' && pathname === '/api/admin/orders') {
         if (!authenticated(req)) return send(res, 401, { error: 'Please sign in again.' });
         return send(res, 200, { orders: readOrders() });

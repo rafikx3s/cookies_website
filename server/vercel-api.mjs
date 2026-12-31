@@ -1,6 +1,7 @@
 import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import seed from '../data/catalog-seed.json' with { type: 'json' };
 import { makeOrder, validCatalog, readBody } from './api.mjs';
+import { notificationOrders } from './order-notifications.mjs';
 import * as blobStore from './vercel-store.mjs';
 
 const sessionSeconds = 8 * 60 * 60;
@@ -105,6 +106,11 @@ export function createVercelHandler(store = blobStore, env = process.env) {
       if (req.method === 'GET' && pathname === '/api/catalog') return send(res, 200, await catalog());
       if (req.method === 'GET' && pathname === '/api/admin/session') {
         return send(res, 200, { authenticated: await authenticated(req, config(env)) });
+      }
+      if (req.method === 'GET' && pathname === '/api/admin/notifications') {
+        if (!await authenticated(req, config(env))) fail(401, 'Please sign in again.');
+        const orders = (await store.readRecord('orders.json'))?.value || [];
+        return send(res, 200, { orders: notificationOrders(orders) });
       }
       if (req.method === 'GET' && pathname === '/api/admin/orders') {
         if (!await authenticated(req, config(env))) fail(401, 'Please sign in again.');

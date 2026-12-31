@@ -37,6 +37,20 @@
 .admin-brand span { border-left: 1px solid #cdb68b; padding-left: 1rem; }
 .admin-header-actions { flex-wrap: wrap; }
 .admin-main { max-width: 1160px; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+.admin-alert-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid #e4d2ac;
+  border-radius: 1rem;
+  background: #fffdf6;
+}
+.admin-alert-settings p { color: #765b49; font-size: .85rem; margin-top: .2rem; }
+.admin-alert-settings > p { flex-basis: 100%; }
+.admin-alert-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .admin-intro h1, .admin-login h1, .admin-dialog h2, .admin-confirm h2 {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;

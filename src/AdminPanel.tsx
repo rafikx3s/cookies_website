@@ -3,6 +3,7 @@ import { ArrowLeft, Check, LogOut, Pencil, Plus, Search, Trash2, X } from 'lucid
 import logo from '../pics/crave-wordmark.png';
 import { api, groups, formatPrice, type Catalog, type CatalogResponse, type Group } from './catalog';
 import OrdersPanel from './OrdersPanel';
+import OrderNotifications from './OrderNotifications';
 import './admin.css';
 
 const labels: Record<Group, string> = {
@@ -211,6 +212,7 @@ export default function AdminPanel() {
         <button className="admin-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>}
     </main> : <main className="admin-main">
+      <OrderNotifications onOpenOrders={() => setSection('orders')} />
       <nav className="admin-tabs admin-sections" aria-label="Dashboard sections">
         <button className={section === 'catalog' ? 'active' : ''} onClick={() => setSection('catalog')}>Menu catalog</button>
         <button className={section === 'orders' ? 'active' : ''} onClick={() => setSection('orders')}>Orders</button>
