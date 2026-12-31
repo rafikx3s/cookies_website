@@ -22,3 +22,26 @@ Run `npm run build`, then `npm start`. The default address is `http://127.0.0.1:
 Set `PORT` and `HOST` to change the listening address.
 For an HTTPS deployment, terminate TLS at a trusted reverse proxy and set `CRAVE_SECURE_COOKIE=1`.
 Use a persistent private disk for `.data` and run a single server instance, since sessions and catalog writes are managed by that process.
+
+## Vercel deployment
+
+The Vercel deployment uses Node.js Functions for the API and a **private Vercel Blob store** for the catalog, orders, sessions and request limits. The storefront and admin page use the same API paths as local development. No external login service is required.
+
+1. In the Vercel project, open **Storage**, create a Blob store with **Private** access and connect it to the project. Ensure its `BLOB_READ_WRITE_TOKEN` is available to the deployment. Keep the token private.
+2. On a trusted computer, run `npm run vercel:credentials`. Save the generated owner password in a password manager. Add the two generated variables, `CRAVE_OWNER_PASSWORD_HASH` and `CRAVE_SESSION_SECRET`, to the Vercel project's server-side Environment Variables. Do not put them in Git or prefix them with `VITE_`.
+3. Deploy with the Vite preset. The included configuration builds `dist` and routes `/admin` to the app. Open `/admin` over HTTPS and sign in with the generated password.
+4. Configure Production and Preview separately. Use separate private stores and secrets so preview deployments cannot alter production data. Changes to environment variables require a new deployment.
+
+The initial catalog comes from `data/catalog-seed.json`. To transfer an existing local catalog and orders, back up `.data` first. After the local server has completed any catalog migrations, set `BLOB_READ_WRITE_TOKEN` securely in your local environment for the intended private store and run `npm run vercel:import -- --confirm-production-import`. The importer refuses to overwrite existing records. If one record imports and a later one fails, inspect the destination before retrying. The local owner password is not imported.
+
+### Security
+
+The server verifies the owner password using scrypt and a constant-time comparison. Sessions use random tokens in secure, HTTP-only, same-site cookies, with private server-side records and an eight-hour expiry. Logout revokes the session. Rotating either security variable invalidates existing sessions. Mutating requests require a same-origin HTTPS request with JSON. Login and order attempts are limited across instances using private storage. Prices are calculated on the server. Conditional writes protect against concurrent updates.
+
+For additional protection, configure Vercel Firewall rate limits for the login and order endpoints if available on your plan. Store secrets as sensitive environment variables and restrict project access. Blob storage is suitable for this small catalog and order volume. The orders are stored as one JSON record, so move to a transactional database if order volume grows. Review retention and backups for customer names, phone numbers and addresses.
+
+The server-side checks validate access and order data. They do not verify a customer's identity or criminal history. Any real-world background screening requires an appropriate lawful process and consent.
+
+### Verification
+
+Run `npm test` for API tests and `npm run build` for the storefront build. The tests use an in-memory store. A live Vercel deployment and connected private Blob store are needed to verify the actual storage integration.

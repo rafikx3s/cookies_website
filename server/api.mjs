@@ -10,7 +10,7 @@ const hex = /^#[0-9a-f]{6}$/i;
 const orderStatuses = ['Working', 'Delivered', 'Canceled', 'Returned'];
 const orderAttempts = new Map();
 
-function makeOrder(body) {
+export function makeOrder(body, catalog = readCatalog().catalog) {
   const customer = body?.customer;
   const clean = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
   const name = clean(customer?.name, 120);
@@ -19,7 +19,6 @@ function makeOrder(body) {
   const details = clean(customer?.details, 1000);
   if (!name || !location || !/^(?:0|\+213|00213)[567]\d{8}$/.test(phone) ||
       !Array.isArray(body?.items) || !body.items.length || body.items.length > 100) return null;
-  const catalog = readCatalog().catalog;
   const items = [];
   for (const entry of body.items) {
     if (!entry || !Number.isSafeInteger(entry.quantity) || entry.quantity < 1 || entry.quantity > 100) return null;
@@ -68,7 +67,7 @@ function cookie(req, value, age) {
   return cookieName + '=' + value + '; HttpOnly; SameSite=Strict; Path=/; Max-Age=' + age + (secure ? '; Secure' : '');
 }
 
-function readBody(req) {
+export function readBody(req) {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
