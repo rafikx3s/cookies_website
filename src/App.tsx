@@ -27,7 +27,7 @@ export const BRAND_CONFIG = {
   socials: [
     {
       name: 'Instagram',
-      url: 'https://www.instagram.com/funchycookies?cnvx=YjlkZnYxeTY4Y3A=',
+      url: 'https://www.instagram.com/crave.sis/#',
       icon: 'instagram',
     },
     {
