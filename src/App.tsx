@@ -43,6 +43,51 @@ export const BRAND_CONFIG = {
   ],
 };
 
+function HandwrittenSlogan({ text }: { text: string }) {
+  const clipFrames = [
+    'inset(-25% 100% -25% 0%)',
+    'inset(-25% 70% -25% 0%)',
+    'inset(-25% 68% -25% 0%)',
+    'inset(-25% 51% -25% 0%)',
+    'inset(-25% 49% -25% 0%)',
+    'inset(-25% 35% -25% 0%)',
+    'inset(-25% 33% -25% 0%)',
+    'inset(-25% -6% -25% 0%)',
+  ];
+  const penPositions = ['0%', '30%', '32%', '49%', '51%', '65%', '67%', '100%'];
+  const times = [0, 0.24, 0.29, 0.44, 0.49, 0.64, 0.69, 1];
+
+  return (
+    <p className="display-heading hero-slogan" lang="en" aria-label={text}>
+      <span className="hero-slogan-track">
+        <span className="hero-slogan-ghost" aria-hidden="true">
+          {text}
+        </span>
+        <motion.span
+          className="hero-slogan-ink"
+          aria-hidden="true"
+          initial={{ clipPath: clipFrames[0] }}
+          animate={{ clipPath: clipFrames }}
+          transition={{ duration: 2.6, delay: 0.2, times, ease: 'easeInOut' }}
+        >
+          {text}
+        </motion.span>
+        <motion.span
+          className="hero-slogan-pen"
+          aria-hidden="true"
+          initial={{ left: '0%', opacity: 0, scale: 0.5 }}
+          animate={{
+            left: penPositions,
+            opacity: [0, 0.9, 0.35, 0.9, 0.35, 0.9, 0.35, 0],
+            scale: [0.5, 1, 0.75, 1, 0.75, 1, 0.75, 0.4],
+          }}
+          transition={{ duration: 2.6, delay: 0.2, times, ease: 'easeInOut' }}
+        />
+      </span>
+    </p>
+  );
+}
+
 function CookieVisual({
   imageSrc,
   alt,
@@ -221,13 +266,11 @@ function CookieCustomizerView({ onAddCustomToCart, onBackToShowcase, customizerC
       (sum, t) => sum + (Number(t?.price) || 0),
       0
     );
-    return Number(
-      (
-        (Number(selectedDough?.price) || 0) +
+    return Math.round(
+      ((Number(selectedDough?.price) || 0) +
         (Number(selectedChoc?.price) || 0) +
-        toppingsSum
-      ).toFixed(2)
-    );
+        toppingsSum) / 5
+    ) * 5;
   }, [selectedDough, selectedChoc, selectedToppings]);
 
   const liveVisualConfig = useMemo(
@@ -822,9 +865,7 @@ export default function App() {
             className="showcase relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-24 pb-8 grid items-center"
           >
             <div className="showcase-visual flex flex-col items-center justify-center">
-              <p className="display-heading hero-slogan" lang="en">
-                {BRAND_CONFIG.tagline}
-              </p>
+              <HandwrittenSlogan text={BRAND_CONFIG.tagline} />
               <div className="cookie-stage relative w-64 h-64 sm:w-80 sm:h-80 xl:w-[410px] xl:h-[410px] flex items-center justify-center">
                 <button onClick={handlePrev} aria-label="Previous cookie" className="carousel-arrow carousel-prev"><ChevronLeft size={20} /></button>
                 <AnimatePresence custom={direction} mode="wait">

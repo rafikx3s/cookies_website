@@ -46,7 +46,7 @@ export function ownerVersion() {
 
 export function readCatalog() {
   if (!fs.existsSync(catalogFile)) {
-    writeJson(catalogFile, { revision: 1, priceVersion: 3, catalog: JSON.parse(fs.readFileSync(seedFile, 'utf8')) });
+    writeJson(catalogFile, { revision: 1, priceVersion: 5, catalog: JSON.parse(fs.readFileSync(seedFile, 'utf8')) });
   }
   const saved = JSON.parse(fs.readFileSync(catalogFile, 'utf8'));
   if (!saved.priceVersion || saved.priceVersion < 2) {
@@ -70,6 +70,25 @@ export function readCatalog() {
     saved.revision++;
     writeJson(catalogFile, saved);
   }
+  if (saved.priceVersion < 4) {
+    for (const items of Object.values(saved.catalog)) for (const item of items) {
+      item.price = Math.round(item.price);
+      if (typeof item.previousPrice === 'number') item.previousPrice = Math.round(item.previousPrice);
+    }
+    saved.priceVersion = 4;
+    saved.revision++;
+    writeJson(catalogFile, saved);
+  }
+  if (saved.priceVersion < 5) {
+    const roundTo5 = value => Math.round(value / 5) * 5;
+    for (const items of Object.values(saved.catalog)) for (const item of items) {
+      item.price = roundTo5(item.price);
+      if (typeof item.previousPrice === 'number') item.previousPrice = roundTo5(item.previousPrice);
+    }
+    saved.priceVersion = 5;
+    saved.revision++;
+    writeJson(catalogFile, saved);
+  }
   const classic = saved.catalog.cookies.find(item => item.id === 'CLASIC');
   if (classic && classic.description === 'CLASIC.' && /\p{Script=Arabic}/u.test(classic.name)) {
     const template = JSON.parse(fs.readFileSync(seedFile, 'utf8')).cookies.find(item => item.id === 'CLASIC');
@@ -83,7 +102,7 @@ export function readCatalog() {
 export function saveCatalog(catalog, revision) {
   const current = readCatalog();
   if (current.revision !== revision) return null;
-  const next = { revision: revision + 1, priceVersion: 3, catalog };
+  const next = { revision: revision + 1, priceVersion: 5, catalog };
   writeJson(catalogFile, next);
   return next;
 }
